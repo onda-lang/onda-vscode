@@ -45,10 +45,15 @@ const keywordPattern = new RegExp(
 test("section keywords only match complete identifiers", () => {
   assert.equal(sectionPattern.exec("blocks_processed = 0"), null);
   assert.equal(sectionPattern.exec("sample_count = 0"), null);
+  assert.equal(sectionPattern.exec("latency_samples = 0"), null);
+  assert.equal(sectionPattern.exec("latency = 0"), null);
   assert.equal(sectionPattern.exec("block:")?.[2], "block");
   assert.equal(sectionPattern.exec("sample 4:")?.[2], "sample");
   assert.equal(sectionPattern.exec("delegates:")?.[2], "delegates");
   assert.equal(sectionPattern.exec("tasks:")?.[2], "tasks");
+  assert.equal(sectionPattern.exec("latency 64")?.[2], "latency");
+  assert.equal(sectionPattern.exec("  latency conv.latency")?.[2], "latency");
+  assert.equal(sectionPattern.exec("latency (a + b)")?.[2], "latency");
 });
 
 test("Onda 0.8 declarations and control words have fallback highlighting", () => {
